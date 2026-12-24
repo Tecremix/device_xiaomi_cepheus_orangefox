@@ -27,8 +27,7 @@ jobs:
       - name: Install Dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y git aria2 rsync curl zip unzip tar xz-utils python3 python-is-python3 ccache lzip
-          REPO_HOST="https://googleapis.com"; REPO_PATH="git-repo-downloads/repo"; sudo curl -s "${REPO_HOST}/${REPO_PATH}" -o /usr/local/bin/repo && sudo chmod a+x /usr/local/bin/repo
+          sudo apt-get install -y git aria2 rsync curl zip unzip tar xz-utils python3 python-is-python3 ccache lzip repo
 
       - name: Sync OrangeFox Manifest (fox_12.1)
         run: |
