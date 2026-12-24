@@ -58,7 +58,7 @@ jobs:
           export ALLOW_MISSING_DEPENDENCIES=true
           export FOX_BUILD_DEVICE=cepheus
           export LC_ALL="C"
-          lunch fox_cepheus-eng
+          lunch twrp_cepheus-eng
           mka adbd recoveryimage
 
       - name: Upload Artifacts
