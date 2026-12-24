@@ -27,19 +27,21 @@ jobs:
       - name: Install Dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y git aria2 rsync curl zip unzip tar xz-utils python3 python-is-python3 ccache lzip repo
+          sudo apt-get install -y git aria2 rsync curl zip unzip tar xz-utils python3 python-is-python3 ccache lzip repo libssl-dev libncurses5
 
       - name: Sync OrangeFox Manifest (fox_12.1)
         run: |
-          mkdir -p ~/ofox
-          cd ~/ofox
+          mkdir -p "$HOME/ofox"
+          cd "$HOME/ofox"
           git config --global user.name "Builder"
           git config --global user.email "builder@example.com"
           git config --global color.ui false
-          HOST="https://gitlab.com"; PATH_REPO="OrangeFox/sync.git"; SYNC_URL="${HOST}/${PATH_REPO}"
-          git clone "$SYNC_URL" sync
+          HOST="https://gitlab.com"
+          PATH_REPO="OrangeFox/sync.git"
+          git clone "${HOST}/${PATH_REPO}" sync
           cd sync
-          ./orangefox_sync.sh --branch 12.1 --path ~/ofox/fox_12.1
+          bash ./orangefox_sync.sh --branch 12.1 --path "$HOME/ofox/fox_12.1"
+          ls -la "$HOME/ofox/fox_12.1"
 
       - name: Checkout Device Tree
         uses: actions/checkout@v4
@@ -48,17 +50,19 @@ jobs:
 
       - name: Copy Device Tree to Source
         run: |
-          mkdir -p ~/ofox/fox_12.1/device/xiaomi
-          cp -r device_tree ~/ofox/fox_12.1/device/xiaomi/cepheus
+          mkdir -p "$HOME/ofox/fox_12.1/device/xiaomi"
+          cp -r device_tree "$HOME/ofox/fox_12.1/device/xiaomi/cepheus"
 
       - name: Build Recovery
         run: |
-          cd ~/ofox/fox_12.1
+          set +e
+          cd "$HOME/ofox/fox_12.1"
           source build/envsetup.sh
           export ALLOW_MISSING_DEPENDENCIES=true
           export FOX_BUILD_DEVICE=cepheus
           export LC_ALL="C"
-          lunch twrp_cepheus-eng
+          lunch twrp_cepheus-eng || lunch fox_cepheus-eng
+          set -e
           mka adbd recoveryimage
 
       - name: Upload Artifacts
@@ -66,5 +70,5 @@ jobs:
         with:
           name: OrangeFox-cepheus-12.1
           path: |
-            ~/ofox/fox_12.1/out/target/product/cepheus/OrangeFox*.zip
-            ~/ofox/fox_12.1/out/target/product/cepheus/recovery.img
+            /home/runner/ofox/fox_12.1/out/target/product/cepheus/OrangeFox*.zip
+            /home/runner/ofox/fox_12.1/out/target/product/cepheus/recovery.img
