@@ -1,9 +1,8 @@
-# Copyright (C) 2026 amisuke
-#
-# SPDX-License-Identifier: Apache-2.0
-#
-# TWRP/OrangeFox 用の追加パーティション定義(recovery.fstab に無いもの)。
-# /system などの動的パーティションと /data は recovery.fstab 側で定義する。
+/system        auto   system                                                     flags=display="System";logical
+/system_ext    auto   system_ext                                                 flags=display="System_EXT";logical
+/product       auto   product                                                    flags=display="Product";logical
+/vendor        auto   vendor                                                     flags=display="Vendor";logical
+/odm           auto   odm                                                        flags=display="ODM";logical
 
 /dtbo          emmc   /dev/block/bootdevice/by-name/dtbo                         flags=backup=1;display="Dtbo";flashimg=1
 /firmware      vfat   /dev/block/bootdevice/by-name/modem                        flags=display="Firmware";mounttodecrypt
@@ -16,6 +15,6 @@
 /efsc          emmc   /dev/block/bootdevice/by-name/fsc                          flags=backup=1;subpartitionof=/efs1
 /efsg          emmc   /dev/block/bootdevice/by-name/fsg                          flags=backup=1;subpartitionof=/efs1
 /persist       ext4   /dev/block/bootdevice/by-name/persist                      flags=display="Persist"
-/persist_image     emmc    /dev/block/bootdevice/by-name/persist                 flags=display="Persist";flashimg=1
-/storage       ext4   /data/media/0 			flags=display="Internal Storage";usermrf;backup=1;fsflags="bind";removable
+/persist_image emmc   /dev/block/bootdevice/by-name/persist                      flags=display="Persist";flashimg=1
+/storage       ext4   /data/media/0                                              flags=display="Internal Storage";usermrf;backup=1;fsflags="bind";removable
 /usb_otg       vfat   /dev/block/sdg1                    /dev/block/sdg          flags=fsflags=utf8;display="USB-OTG";storage;wipeingui;removable
