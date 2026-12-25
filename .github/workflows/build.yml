@@ -2,7 +2,7 @@ name: Build OrangeFox Recovery
 
 on:
   push:
-    branches: [ fox_14.1 ]
+    branches: [ fox_12.1 ]
   workflow_dispatch:
 
 jobs:
@@ -29,7 +29,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y git aria2 rsync curl zip unzip tar xz-utils python3 python-is-python3 ccache lzip repo libssl-dev libncurses5
 
-      - name: Sync OrangeFox Manifest (fox_14.1)
+      - name: Sync OrangeFox Manifest (fox_12.1)
         run: |
           mkdir -p "$HOME/ofox"
           cd "$HOME/ofox"
@@ -40,8 +40,8 @@ jobs:
           PATH_REPO="OrangeFox/sync.git"
           git clone "${HOST}/${PATH_REPO}" sync
           cd sync
-          bash ./orangefox_sync.sh --branch 14.1 --path "$HOME/ofox/fox_14.1"
-          ls -la "$HOME/ofox/fox_14.1"
+          bash ./orangefox_sync.sh --branch 12.1 --path "$HOME/ofox/fox_12.1"
+          ls -la "$HOME/ofox/fox_12.1"
 
       - name: Checkout Device Tree
         uses: actions/checkout@v4
@@ -50,13 +50,13 @@ jobs:
 
       - name: Copy Device Tree to Source
         run: |
-          mkdir -p "$HOME/ofox/fox_14.1/device/xiaomi"
-          cp -r device_tree "$HOME/ofox/fox_14.1/device/xiaomi/cepheus"
+          mkdir -p "$HOME/ofox/fox_12.1/device/xiaomi"
+          cp -r device_tree "$HOME/ofox/fox_12.1/device/xiaomi/cepheus"
 
       - name: Build Recovery
         run: |
           set +e
-          cd "$HOME/ofox/fox_14.1"
+          cd "$HOME/ofox/fox_12.1"
           source build/envsetup.sh
           export ALLOW_MISSING_DEPENDENCIES=true
           export FOX_BUILD_DEVICE=cepheus
@@ -68,7 +68,7 @@ jobs:
       - name: Upload Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: OrangeFox-cepheus-Retrofit-EROFS
+          name: OrangeFox-cepheus-12.1-Retrofit-EROFS
           path: |
-            /home/runner/ofox/fox_14.1/out/target/product/cepheus/OrangeFox*.zip
-            /home/runner/ofox/fox_14.1/out/target/product/cepheus/recovery.img
+            /home/runner/ofox/fox_12.1/out/target/product/cepheus/OrangeFox*.zip
+            /home/runner/ofox/fox_12.1/out/target/product/cepheus/recovery.img
